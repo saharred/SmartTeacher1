@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>المعلم الذكي</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <h1>📘 المعلم الذكي</h1>
+        <p>نسخة MVP — توليد خطة درس (JSON) عبر Cloudflare Pages Functions</p>
+      </header>
+
+      <section class="card">
+        <div class="grid">
+          <label>
+            المادة
+            <input id="subject" placeholder="علوم" value="علوم" />
+          </label>
+
+          <label>
+            الصف
+            <input id="grade" placeholder="الأول" value="الأول" />
+          </label>
+
+          <label class="full">
+            عنوان الدرس
+            <input id="lessonTitle" placeholder="مثال: حالات المادة" />
+          </label>
+
+          <label class="full">
+            معيار/معايير الوزارة (اختياري الآن)
+            <textarea id="standards" placeholder="الصقي المعايير هنا إن وجدت"></textarea>
+          </label>
+
+          <label>
+            زمن الحصة (دقيقة)
+            <input id="duration" type="number" value="45" />
+          </label>
+
+          <label>
+            مستوى الطلاب
+            <select id="level">
+              <option>ضعيف</option>
+              <option selected>متوسط</option>
+              <option>متقدم</option>
+              <option>متفاوت</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btn" onclick="generatePlan()">✨ ولّد الخطة</button>
+          <button class="secondary" onclick="fillDemo()">تعبئة مثال سريع</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2>📄 الناتج (JSON)</h2>
+          <span id="status" class="status">جاهز</span>
+        </div>
+        <pre id="output">{}</pre>
+      </section>
+
+      <footer class="footer">
+        <small>© Smart Teacher MVP</small>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
